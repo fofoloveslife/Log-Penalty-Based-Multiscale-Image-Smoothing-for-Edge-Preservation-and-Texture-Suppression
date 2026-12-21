@@ -16,7 +16,8 @@ An edge-preserving smoothing method that removes textures and noise while keepin
 ## Requirements
 
 - MATLAB R2018a or newer
-- Image Processing Toolbox
+- Image Processing Toolbox (`imfilter`, `imgaussfilt`, `imguidedfilter`)
+- Statistics and Machine Learning Toolbox (`prctile`)
 
 ## Quick Start
 
@@ -32,7 +33,7 @@ You can also smooth a specific file or use custom parameters:
 
 ```matlab
 run_smoothing('my_photo.png')                    % any image path
-run_smoothing([], 'lambda', 0.01, 'gamma', 3.0)  % custom parameters
+run_smoothing([], 'lambda', 0.02, 'gamma', 4.0)  % custom parameters
 S = lp_smooth('my_photo.png');                   % core function directly
 imshow(S);
 ```
@@ -43,7 +44,7 @@ Grayscale and RGB images are both supported. Input can be a file path or an imag
 
 ## Parameters
 
-Only these four parameters are tunable; all other design choices are fixed to the configuration evaluated in the paper.
+Only the four model parameters (`lambda`, `kappa`, `gamma`, `rho`) and the iteration limit (`max_iter`) are tunable; all other design choices are fixed to the configuration evaluated in the paper.
 
 | Name | Default | Suggested range | Meaning |
 |---|---|---|---|
@@ -51,7 +52,7 @@ Only these four parameters are tunable; all other design choices are fixed to th
 | `kappa` | 0.30 | [0.15, 0.40] | Gradient sensitivity of the edge-aware weight |
 | `gamma` | 3.0 | [2.0, 5.0] | Texture gain of the wavelet prior |
 | `rho` | 0.5 | [0.2, 0.7] | ADMM penalty parameter (keep ≤ 1) |
-| `max_iter` | 20 | [10, 30] | ADMM iterations (converges within ~10) |
+| `max_iter` | 20 | [10, 30] | ADMM iterations |
 
 Example with custom parameters:
 
