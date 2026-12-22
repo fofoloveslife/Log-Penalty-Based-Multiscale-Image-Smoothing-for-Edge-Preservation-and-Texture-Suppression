@@ -19,7 +19,7 @@
 %     'kappa'    gradient sensitivity, default 0.30,  range [0.15, 0.40]
 %     'gamma'    texture gain,         default 3.0,   range [2.0, 5.0]
 %     'rho'      ADMM penalty,         default 0.5,   range [0.2, 0.7]
-%     'max_iter' ADMM iterations,      default 20,    range [10, 30]
+%     'max_iter' ADMM iterations,      default 40,    range [20, 40]
 
 function S = run_smoothing(image_path, varargin)
 

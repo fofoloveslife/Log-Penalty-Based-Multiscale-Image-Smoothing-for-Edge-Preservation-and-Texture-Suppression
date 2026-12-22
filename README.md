@@ -52,7 +52,7 @@ Only the four model parameters (`lambda`, `kappa`, `gamma`, `rho`) and the itera
 | `kappa` | 0.30 | [0.15, 0.40] | Gradient sensitivity of the edge-aware weight |
 | `gamma` | 3.0 | [2.0, 5.0] | Texture gain of the wavelet prior |
 | `rho` | 0.5 | [0.2, 0.7] | ADMM penalty parameter (keep ≤ 1) |
-| `max_iter` | 20 | [10, 30] | ADMM iterations |
+| `max_iter` | 40 | [20, 40] | ADMM iterations |
 
 Example with custom parameters:
 

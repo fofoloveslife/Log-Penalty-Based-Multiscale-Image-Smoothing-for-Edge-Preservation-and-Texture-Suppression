@@ -27,7 +27,7 @@ function [S, info] = lp_smooth(X, varargin)
 %     'kappa'     gradient sensitivity. default 0.30, suggested [0.15, 0.40]
 %     'gamma'     texture gain.         default 3.0,  suggested [2.0, 5.0]
 %     'rho'       ADMM penalty.         default 0.5,  suggested [0.2, 0.7]
-%     'max_iter'  ADMM iterations.      default 20,   suggested [10, 30]
+%     'max_iter'  ADMM iterations.      default 40,   suggested [20, 40]
 %
 %   All other choices are fixed: wavelet frame filters, direction grouping,
 %   variance-based group weighting, logarithmic penalty, and spacings
@@ -43,7 +43,7 @@ function [S, info] = lp_smooth(X, varargin)
     addParameter(p, 'kappa',    0.30, @(x) isscalar(x) && x > 0);
     addParameter(p, 'gamma',    3.0,  @(x) isscalar(x) && x >= 0);
     addParameter(p, 'rho',      0.5,  @(x) isscalar(x) && x > 0);
-    addParameter(p, 'max_iter', 20,   @(x) isscalar(x) && x >= 1);
+    addParameter(p, 'max_iter', 40,   @(x) isscalar(x) && x >= 1);
     parse(p, varargin{:});
     o = p.Results;
 
